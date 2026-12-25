@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/PaywallKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/PaywallKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20iPadOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS and iPadOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/StoreKit-2-7C45ED" alt="StoreKit 2">
@@ -23,7 +23,7 @@ ContentView()
 
 ## Screenshots
 
-Captured from the example app on iOS 26 simulators by CI.
+Captured from the example app on iOS 27 simulators by CI.
 
 | Hero | Comparison | Minimal |
 | :---: | :---: | :---: |
@@ -48,7 +48,7 @@ On iPad (and on the Mac) the hero paywall uses two columns:
 - **One-line presentation**: `.paywall(isPresented:controller:content:template:)` covers the screen on iPhone and iPad (the minimal template is a sheet) and is a sheet on the Mac. A successful purchase or restore closes it.
 - **`EntitlementGate`**: shows your Pro content with access, a lock with an Unlock button (or your own view) without, and switches the moment the entitlement changes.
 - **Preview store**: `PreviewPaywallStore` sells $4.99/month, $39.99/year with a one-week trial and $79.99 lifetime. Purchases succeed, cancel, stay pending or fail on demand, and its clock can be moved to end a trial.
-- **Liquid Glass**: `.glassProminent` buttons and a glass close button on iOS 26 and macOS 26; bordered buttons and materials on iOS 17 and macOS 14.
+- **Liquid Glass**: `.glassProminent` buttons and a glass close button on iOS 26+ and macOS 26+; bordered buttons and materials on iOS 17 and macOS 14.
 - **StoreKit configuration file**: the example app ships `Lumina.storekit`, so purchases work in the simulator without App Store Connect.
 - **Swift 6 strict concurrency**, zero dependencies, tested with Swift Testing.
 
@@ -64,7 +64,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/PaywallKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/PaywallKit", from: "1.1.0")
 ]
 ```
 
@@ -266,7 +266,7 @@ final class MyStore: PaywallStore {
 | Comparison | Full screen | Full screen, centered | Sheet |
 | Minimal | Sheet (640 pt, expandable) | Sheet | Sheet |
 
-| | iOS 26 / macOS 26 | iOS 17 / macOS 14 |
+| | iOS 26+ / macOS 26+ | iOS 17 / macOS 14 |
 | --- | --- | --- |
 | Purchase button | `.glassProminent` | `.borderedProminent` |
 | Close button | `glassEffect` circle | `.ultraThinMaterial` circle |
@@ -287,7 +287,7 @@ To test purchases, keep the scheme's StoreKit configuration set to `Lumina.store
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+, iPadOS 17+, macOS 14+ (Liquid Glass automatically on 26+)
 
 ## Contributing
